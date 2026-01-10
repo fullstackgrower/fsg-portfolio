@@ -1,0 +1,141 @@
+---
+title: "Automated Greenhouse Controller"
+description: "A complete climate control system for year-round growing, managing temperature, humidity, ventilation, and lighting."
+category: "gardening"
+featuredImage: "/images/projects/greenhouse.png"
+technologies:
+  - Raspberry Pi
+  - Python
+  - Relay Modules
+  - BME280
+  - Grow Lights
+featured: true
+status: "completed"
+date: "2024-04-10"
+github: "https://github.com/example/greenhouse-controller"
+demo: "https://greenhouse-demo.example.com"
+---
+
+## Project Overview
+
+Maintaining optimal growing conditions in a greenhouse requires constant attention to temperature, humidity, and light levels. This automated controller handles all aspects of climate control, enabling year-round production of vegetables and seedlings.
+
+## System Components
+
+### Sensors
+
+- BME280 for temperature, humidity, and pressure
+- Light sensor for PAR measurement
+- Soil moisture sensors for each growing bed
+- CO2 sensor for supplementation control
+
+### Actuators
+
+- Exhaust fans for ventilation and cooling
+- Louver vents with linear actuators
+- Misting system for humidity control
+- Grow lights with dimming capability
+- Heating mats for propagation
+
+### Controller
+
+Raspberry Pi 4 running:
+
+- Python control scripts
+- InfluxDB for data storage
+- Grafana for visualization
+- Telegram bot for alerts
+
+## Control Logic
+
+### Temperature Management
+
+```
+Target: 22-26°C day / 16-18°C night
+
+If temp > target + 2°C:
+  1. Open vents
+  2. Enable exhaust fans
+  3. Activate misting (also cools)
+
+If temp < target - 2°C:
+  1. Close vents
+  2. Enable heating (propagation area)
+```
+
+### Humidity Control
+
+Maintaining 60-70% relative humidity:
+
+- Below range: activate misting
+- Above range: increase ventilation
+- Night: allow slight increase (dew prevention)
+
+### Lighting
+
+Supplemental lighting during winter:
+
+- Target 14-16 hours total DLI
+- Sunrise/sunset simulation
+- Cloud cover compensation
+- Automatic dimming at high natural light
+
+## Growing Zones
+
+| Zone | Purpose | Temperature | Special Needs |
+|------|---------|-------------|---------------|
+| Propagation | Seed starting | 20-25°C | Bottom heat |
+| Tropical | Peppers, tomatoes | 22-28°C | High humidity |
+| Cool crops | Lettuce, herbs | 15-20°C | Shade cloth |
+| Overwintering | Perennials | 5-10°C | Frost protection |
+
+## Results
+
+First year performance:
+
+- Extended growing season by 4 months
+- 95% seed germination rate (up from 70%)
+- Year-round salad production
+- 60% energy savings vs. continuous heating
+
+## Dashboard Features
+
+- Real-time sensor readings
+- Historical trending
+- Manual override controls
+- Mobile-friendly interface
+- Email/Telegram alerts
+
+## Hardware Setup
+
+The system uses a distribution board with:
+
+- 8-channel relay module for AC loads
+- PWM controllers for LED dimming
+- Waterproof sensor housings
+- UPS backup for critical systems
+
+## Lessons Learned
+
+1. Sensor placement affects readings significantly
+2. Redundant temperature sensors prevent runaway heating
+3. Gradual transitions reduce plant stress
+4. Network reliability is critical for remote monitoring
+
+## Cost Breakdown
+
+| Component | Cost |
+|-----------|------|
+| Raspberry Pi + accessories | $80 |
+| Sensors | $50 |
+| Relay modules | $30 |
+| Actuators and fans | $150 |
+| Wiring and enclosures | $40 |
+| **Total** | **$350** |
+
+## Future Plans
+
+- Add CO2 supplementation during winter
+- Integrate with weather API for predictive control
+- Machine learning for optimal growing recipes
+- Automated nutrient dosing for hydroponics section

@@ -1,0 +1,73 @@
+---
+title: "Passive House Retrofit"
+description: "Transforming a 1970s home into a near-zero energy dwelling using passive house principles and smart monitoring."
+category: "building"
+featuredImage: "/images/projects/passive-house.png"
+technologies:
+  - Home Assistant
+  - ESPHome
+  - InfluxDB
+  - Grafana
+  - Zigbee
+featured: true
+status: "planned"
+date: "2024-08-15"
+github: "https://github.com/example/passive-house-monitoring"
+---
+
+## Project Overview
+
+This project documents the comprehensive retrofit of a 1970s suburban home using passive house principles. The goal was to reduce energy consumption by 80% while maintaining comfort and adding smart monitoring capabilities.
+
+## Key Improvements
+
+### Insulation Upgrades
+
+- External wall insulation (200mm mineral wool)
+- Triple-glazed windows with thermal breaks
+- Continuous air barrier with tested airtightness
+- Thermal bridge elimination at all junctions
+
+### Ventilation System
+
+Installed a heat recovery ventilation (HRV) system with:
+
+- 90% heat recovery efficiency
+- CO2-based demand control
+- Summer bypass mode for night cooling
+- HEPA filtration for improved air quality
+
+### Smart Monitoring
+
+The monitoring system tracks:
+
+- Room-by-room temperature and humidity
+- Energy consumption by circuit
+- Solar generation and battery state
+- Air quality metrics (CO2, PM2.5, VOCs)
+
+## Results
+
+After one year of operation:
+
+- **78% reduction** in heating energy
+- **45% reduction** in total energy consumption
+- Consistent indoor comfort (21-23°C year-round)
+- Improved indoor air quality
+
+## Lessons Learned
+
+1. Air sealing is crucial - even small gaps significantly impact performance
+2. Thermal bridges at window installations need special attention
+3. Occupant behavior still matters, even in efficient buildings
+4. Smart monitoring helps identify issues early
+
+## Dashboard
+
+The monitoring dashboard provides real-time insights into home performance, accessible from any device. Data is stored locally using InfluxDB and visualized with Grafana.
+
+## Next Steps
+
+- Add predictive heating control based on weather forecasts
+- Integrate with electricity grid pricing for optimal battery usage
+- Document the full process for others planning similar projects

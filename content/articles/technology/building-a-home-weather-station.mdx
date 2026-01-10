@@ -1,0 +1,131 @@
+---
+title: Building a Home Garden Station
+description: Create your own garden monitoring system with a Raspberry Pi and environmental sensors.
+date: "2024-02-20"
+category: technology
+tags:
+  - raspberry-pi
+  - sensors
+  - iot
+  - weather
+featuredImage: /images/articles/garden-station.png
+published: true
+---
+
+Monitoring weather conditions in your garden helps you make better decisions about planting, watering, and protecting your crops. In this guide, we'll build a complete weather station using a Raspberry Pi.
+
+## Why Build Your Own?
+
+Commercial weather stations are convenient, but building your own offers several advantages:
+
+- **Customization**: Add exactly the sensors you need
+- **Data ownership**: Your data stays on your network
+- **Learning**: Understand how sensors and data logging work
+- **Cost**: Often cheaper than commercial alternatives
+
+## Components Needed
+
+### Hardware
+
+| Component | Purpose | Approximate Cost |
+|-----------|---------|------------------|
+| Raspberry Pi 4 | Main controller | $55 |
+| BME280 sensor | Temperature, humidity, pressure | $15 |
+| Rain gauge | Precipitation measurement | $20 |
+| Anemometer | Wind speed | $25 |
+| Wind vane | Wind direction | $20 |
+
+### Software Stack
+
+- Raspberry Pi OS (Lite)
+- Python 3 for sensor reading
+- InfluxDB for time-series storage
+- Grafana for visualization
+
+## Setting Up the Raspberry Pi
+
+First, install Raspberry Pi OS Lite and configure SSH access:
+
+```bash
+# Update the system
+sudo apt update && sudo apt upgrade -y
+
+# Install Python dependencies
+sudo apt install python3-pip python3-venv -y
+
+# Create a virtual environment
+python3 -m venv ~/weather-station
+source ~/weather-station/bin/activate
+```
+
+## Reading the BME280 Sensor
+
+The BME280 connects via I2C and provides temperature, humidity, and barometric pressure:
+
+```python
+import board
+import adafruit_bme280
+
+# Create sensor object using I2C
+i2c = board.I2C()
+bme280 = adafruit_bme280.Adafruit_BME280_I2C(i2c)
+
+# Read values
+temperature = bme280.temperature
+humidity = bme280.relative_humidity
+pressure = bme280.pressure
+
+print(f"Temperature: {temperature:.1f}°C")
+print(f"Humidity: {humidity:.1f}%")
+print(f"Pressure: {pressure:.1f} hPa")
+```
+
+## Data Storage with InfluxDB
+
+InfluxDB is perfect for time-series data like weather readings:
+
+```python
+from influxdb_client import InfluxDBClient, Point
+from datetime import datetime
+
+client = InfluxDBClient(url="http://localhost:8086", token="your-token")
+write_api = client.write_api()
+
+point = Point("weather") \
+    .field("temperature", temperature) \
+    .field("humidity", humidity) \
+    .field("pressure", pressure) \
+    .time(datetime.utcnow())
+
+write_api.write(bucket="weather", record=point)
+```
+
+## Visualization with Grafana
+
+Connect Grafana to InfluxDB and create dashboards showing:
+
+- Current conditions
+- 24-hour trends
+- Weekly averages
+- Extreme values
+
+## Weatherproofing
+
+Protect your sensors from the elements:
+
+1. **Stevenson screen**: Houses temperature/humidity sensors with proper ventilation
+2. **Sealed enclosures**: IP65-rated boxes for electronics
+3. **UV-resistant materials**: Prevent sun damage to plastics
+4. **Proper grounding**: Protect against lightning
+
+## Next Steps
+
+Once your basic station is running, consider adding:
+
+- Solar radiation sensor
+- UV index sensor
+- Soil temperature probes
+- Webcam for sky conditions
+- Integration with home automation
+
+Building a weather station is a rewarding project that combines electronics, programming, and practical garden knowledge. Start simple and expand as you learn what data matters most for your growing conditions.

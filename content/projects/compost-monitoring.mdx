@@ -1,0 +1,147 @@
+---
+title: "Smart Compost Monitor"
+description: "Track your compost pile's temperature and moisture to optimize decomposition and know exactly when it's ready."
+category: "sustainability"
+featuredImage: "/images/projects/compost-monitor.png"
+technologies:
+  - ESP8266
+  - DS18B20
+  - ESPHome
+  - Home Assistant
+featured: true
+status: "planned"
+date: "2024-03-05"
+github: "https://github.com/example/compost-monitor"
+---
+
+## Project Overview
+
+Composting is both an art and a science. This monitoring system takes the guesswork out of the process by tracking the key indicators of compost health: temperature and moisture levels.
+
+## Why Monitor Compost?
+
+The composting process goes through distinct phases:
+
+1. **Mesophilic** (20-45°C) - Initial breakdown
+2. **Thermophilic** (45-70°C) - Hot composting, kills pathogens
+3. **Cooling** (45-20°C) - Maturation phase
+4. **Curing** - Ready to use
+
+Monitoring temperature tells you exactly where your pile is in this process and when intervention is needed.
+
+## System Design
+
+### Hardware
+
+Simple and reliable:
+
+- ESP8266 (Wemos D1 Mini)
+- DS18B20 temperature probes (3x at different depths)
+- Capacitive soil moisture sensor
+- Waterproof enclosure
+- Solar panel + 18650 battery
+
+### Probe Placement
+
+Temperature probes positioned at:
+
+- **Surface** (5cm deep) - ambient conditions
+- **Mid-depth** (30cm) - active zone
+- **Core** (60cm) - hottest point
+
+### Power Management
+
+Designed for long-term outdoor deployment:
+
+- Deep sleep between readings (every 15 min)
+- Solar charging with battery backup
+- 2+ weeks operation without sun
+- Low-battery alerts
+
+## Dashboard
+
+The Home Assistant dashboard shows:
+
+- Current temperatures at all depths
+- Temperature trend over time
+- Moisture level indicator
+- Phase detection (automatic)
+- Time since last turn reminder
+
+## Interpreting the Data
+
+### Temperature Patterns
+
+| Reading | Meaning | Action |
+|---------|---------|--------|
+| Core < 40°C | Pile too small or dry | Add material, water |
+| Core 55-65°C | Optimal hot composting | Monitor |
+| Core > 70°C | Too hot, risk of fire | Turn pile, add water |
+| Flat line | Activity stopped | Turn or add nitrogen |
+
+### Moisture Levels
+
+Target: 50-60% (like a wrung-out sponge)
+
+- Too dry: decomposition slows
+- Too wet: becomes anaerobic (smelly)
+
+## Build Instructions
+
+### Materials
+
+- Wemos D1 Mini: $4
+- DS18B20 probes (3m cable): $3 each
+- Moisture sensor: $2
+- Solar panel (6V 2W): $8
+- 18650 battery + holder: $5
+- Waterproof junction box: $6
+- **Total: ~$30**
+
+### Assembly
+
+1. Solder headers to D1 Mini
+2. Connect DS18B20 to single GPIO with 4.7k pullup
+3. Wire moisture sensor to analog input
+4. Install in waterproof box with cable glands
+5. Mount solar panel on lid
+
+### ESPHome Configuration
+
+```yaml
+sensor:
+  - platform: dallas
+    address: 0x1234567890abcdef
+    name: "Compost Core Temp"
+
+  - platform: adc
+    pin: A0
+    name: "Compost Moisture"
+    filters:
+      - calibrate_linear:
+          - 0.0 -> 100
+          - 1.0 -> 0
+```
+
+## Results
+
+Using this monitor, I've optimized my composting:
+
+- Reduced composting time from 6 months to 8 weeks
+- Consistent high temperatures for pathogen kill
+- Perfect moisture management
+- Know exactly when compost is ready
+
+## Lessons Learned
+
+1. Stainless steel probes survive the corrosive environment
+2. Cable routing prevents rodent damage
+3. Multiple probes reveal temperature stratification
+4. Moisture sensing less reliable than temperature
+
+## Future Improvements
+
+- Add methane sensor for anaerobic detection
+- Integrate with turning reminder automation
+- Create mobile app with push notifications
+- Design probe holder for consistent placement

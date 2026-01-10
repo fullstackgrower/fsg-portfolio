@@ -1,0 +1,87 @@
+---
+title: "Smart Irrigation System"
+description: "An ESP32-based irrigation controller with soil moisture sensing, weather integration, and water usage optimization."
+category: "gardening"
+featuredImage: "/images/projects/smart-irrigation.png"
+technologies:
+  - ESP32
+  - ESPHome
+  - Home Assistant
+  - MQTT
+  - Capacitive Sensors
+featured: true
+status: "in-progress"
+date: "2024-06-20"
+github: "https://github.com/example/smart-irrigation"
+---
+
+## Project Overview
+
+Traditional timer-based irrigation wastes water by ignoring actual soil conditions and weather forecasts. This smart irrigation system uses real-time data to water only when needed, reducing water usage by over 40%.
+
+## System Components
+
+### Hardware
+
+- ESP32 microcontroller as the brain
+- Capacitive soil moisture sensors (one per zone)
+- Solenoid valves for each irrigation zone
+- Flow meter for water usage tracking
+- Weather station integration (temperature, rain sensor)
+
+### Software Stack
+
+- ESPHome firmware for the ESP32
+- Home Assistant for automation and control
+- MQTT for communication
+- Custom dashboard for monitoring
+
+## How It Works
+
+The system makes irrigation decisions based on:
+
+1. **Current soil moisture** - measured at root depth
+2. **Weather forecast** - skip watering if rain is expected
+3. **Evapotranspiration rate** - calculated from temperature and humidity
+4. **Plant requirements** - different zones for vegetables, lawn, trees
+
+### Watering Logic
+
+```yaml
+# Simplified decision logic
+if soil_moisture < threshold:
+  if rain_expected_24h < 5mm:
+    if current_hour in watering_window:
+      activate_zone(duration=calculated_amount)
+```
+
+## Results
+
+Compared to the previous timer-based system:
+
+- **43% reduction** in water usage
+- Healthier plants (no over/under watering)
+- Zero manual intervention needed
+- Remote monitoring and control via app
+
+## Zone Configuration
+
+| Zone | Plants | Moisture Target | Watering Time |
+|------|--------|-----------------|---------------|
+| 1 | Vegetables | 60-80% | Early morning |
+| 2 | Lawn | 40-60% | Early morning |
+| 3 | Fruit trees | 50-70% | Evening |
+| 4 | Herbs | 55-75% | Early morning |
+
+## Lessons Learned
+
+1. Capacitive sensors are more reliable than resistive ones
+2. Sensor placement at root depth is crucial
+3. Seasonal adjustment of thresholds improves results
+4. Battery backup prevents valve issues during power outages
+
+## Future Improvements
+
+- Add camera monitoring for plant health assessment
+- Integrate with water tank level for rainwater harvesting
+- Machine learning for predictive watering schedules
